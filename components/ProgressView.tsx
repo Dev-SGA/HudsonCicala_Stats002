@@ -11,8 +11,10 @@ const PHASE_LABEL = { offensive: "Offensive Phase", defensive: "Defensive Phase"
 const NICE_STEPS = [1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 25, 30, 40, 50, 60, 80, 100, 150, 200, 250, 500, 1000];
 const INK = "#04141f";
 
-const W = 470;
-const H = 268;
+/** Base chart width; grows when there are too many matches to fit comfortably. */
+const BASE_W = 900;
+const COL_MIN = 52;
+const H = 330;
 const TICKS = 4;
 
 /** Axis maximum with TICKS evenly spaced "round" gridlines. */
@@ -94,6 +96,7 @@ function TrendChart({ metric, focus }: { metric: ProgressMetric; focus: Focus })
   const count = points.length;
   const hasRate = metric.rateLabel != null;
   const emphasized: Focus = hasRate ? focus : "volume";
+  const W = Math.max(BASE_W, count * COL_MIN + 90);
 
   const margin = { top: 24, right: hasRate ? 42 : 12, bottom: 56, left: 36 };
   const innerW = W - margin.left - margin.right;
@@ -147,7 +150,8 @@ function TrendChart({ metric, focus }: { metric: ProgressMetric; focus: Focus })
   const tipFlip = hover != null && xAt(hover) > W * 0.55;
 
   return (
-    <div className="prog-chart">
+    <div className={`prog-chart${W > BASE_W ? " prog-chart--scroll" : ""}`}>
+      <div className="prog-chart__inner" style={W > BASE_W ? { minWidth: W } : undefined}>
       <svg
         viewBox={`0 0 ${W} ${H}`}
         className="prog-chart__svg"
@@ -401,6 +405,7 @@ function TrendChart({ metric, focus }: { metric: ProgressMetric; focus: Focus })
           </p>
         </div>
       ) : null}
+      </div>
     </div>
   );
 }
@@ -409,10 +414,14 @@ function MetricCard({
   metric,
   focus,
   onFocus,
+  expanded,
+  onToggle,
 }: {
   metric: ProgressMetric;
   focus: Focus;
   onFocus: (focus: Focus) => void;
+  expanded: boolean;
+  onToggle: () => void;
 }) {
   const hasRate = metric.rateLabel != null;
   const emphasized: Focus = hasRate ? focus : "volume";
@@ -431,7 +440,7 @@ function MetricCard({
       : { value: last.volume - previous.volume, unit: "", tone: "neutral" as const }
     : null;
   return (
-    <article className={`prog-card prog-card--${metric.phase}`}>
+    <article className={`prog-card prog-card--${metric.phase}${expanded ? " is-open" : ""}`}>
       <header className="prog-card__head">
         <div>
           <p className="prog-card__phase">{PHASE_LABEL[metric.phase]}</p>
@@ -471,31 +480,47 @@ function MetricCard({
         </div>
       </dl>
 
-      {hasRate ? (
-        <div className="prog-legend" role="group" aria-label={`${metric.title} highlight`}>
-          {(["volume", "rate"] as const).map((key) => (
-            <button
-              key={key}
-              type="button"
-              className={`prog-legend__item${emphasized === key ? " is-active" : ""}`}
-              aria-pressed={emphasized === key}
-              onClick={() => onFocus(key)}
-            >
-              <span className={`prog-legend__swatch prog-legend__swatch--${key}`} />
-              {key === "volume" ? metric.volumeLabel : `${metric.rateLabel} %`}
-            </button>
-          ))}
-        </div>
-      ) : (
-        <div className="prog-legend">
-          <span className="prog-legend__item is-active is-static">
-            <span className="prog-legend__swatch prog-legend__swatch--volume" />
-            {metric.volumeLabel}
-          </span>
-        </div>
-      )}
+      <div className="prog-card__bar">
+        {hasRate ? (
+          <div className="prog-legend" role="group" aria-label={`${metric.title} highlight`}>
+            {(["volume", "rate"] as const).map((key) => (
+              <button
+                key={key}
+                type="button"
+                className={`prog-legend__item${emphasized === key ? " is-active" : ""}`}
+                aria-pressed={emphasized === key}
+                onClick={() => onFocus(key)}
+              >
+                <span className={`prog-legend__swatch prog-legend__swatch--${key}`} />
+                {key === "volume" ? metric.volumeLabel : `${metric.rateLabel} %`}
+              </button>
+            ))}
+          </div>
+        ) : (
+          <div className="prog-legend">
+            <span className="prog-legend__item is-active is-static">
+              <span className="prog-legend__swatch prog-legend__swatch--volume" />
+              {metric.volumeLabel}
+            </span>
+          </div>
+        )}
+        <button
+          type="button"
+          className="prog-card__toggle"
+          aria-expanded={expanded}
+          aria-controls={`prog-chart-${metric.id}`}
+          onClick={onToggle}
+        >
+          {expanded ? "Hide chart" : "Show chart"}
+          <span className="prog-card__chevron" aria-hidden="true" />
+        </button>
+      </div>
 
-      <TrendChart metric={metric} focus={focus} />
+      {expanded ? (
+        <div id={`prog-chart-${metric.id}`}>
+          <TrendChart metric={metric} focus={focus} />
+        </div>
+      ) : null}
     </article>
   );
 }
@@ -503,6 +528,15 @@ function MetricCard({
 export function ProgressView({ matches, initialFocus = "volume" }: { matches: MatchStats[]; initialFocus?: Focus }) {
   const [focus, setFocus] = useState<Focus>(initialFocus);
   const metrics = progressMetrics(matches);
+  const [expanded, setExpanded] = useState<Set<string>>(() => new Set());
+  const allOpen = metrics.length > 0 && metrics.every((metric) => expanded.has(metric.id));
+  const toggle = (id: string) =>
+    setExpanded((current) => {
+      const next = new Set(current);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
 
   return (
     <section className="progress" aria-label="Progress across matches">
@@ -528,12 +562,26 @@ export function ProgressView({ matches, initialFocus = "volume" }: { matches: Ma
               </button>
             ))}
           </div>
+          <button
+            type="button"
+            className="btn btn--ghost"
+            onClick={() => setExpanded(allOpen ? new Set() : new Set(metrics.map((metric) => metric.id)))}
+          >
+            {allOpen ? "Collapse all" : "Expand all"}
+          </button>
         </div>
       </div>
 
       <div className="progress__grid">
         {metrics.map((metric) => (
-          <MetricCard key={metric.id} metric={metric} focus={focus} onFocus={setFocus} />
+          <MetricCard
+            key={metric.id}
+            metric={metric}
+            focus={focus}
+            onFocus={setFocus}
+            expanded={expanded.has(metric.id)}
+            onToggle={() => toggle(metric.id)}
+          />
         ))}
       </div>
 

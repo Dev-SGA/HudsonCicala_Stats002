@@ -2296,6 +2296,7 @@ body::before {
 
 .progress {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 18px;
 }
 
@@ -2316,6 +2317,7 @@ body::before {
 
 .progress__focus {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 10px;
 }
@@ -2330,8 +2332,8 @@ body::before {
 
 .progress__grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
 }
 
 .progress__note {
@@ -2566,8 +2568,101 @@ body::before {
   box-shadow: 0 0 8px rgba(63, 181, 107, 0.6);
 }
 
+.prog-card__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.prog-card__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 6px 5px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 160ms ease, background 160ms ease;
+}
+
+.prog-card__toggle:hover {
+  color: var(--text);
+  background: color-mix(in srgb, var(--sga-white) 6%, transparent);
+}
+
+.prog-card__toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.prog-card__chevron {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--sga-white) 8%, transparent);
+}
+
+.prog-card__chevron::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  margin-top: -3px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.2s ease;
+}
+
+.prog-card.is-open .prog-card__chevron::before {
+  margin-top: 3px;
+  transform: rotate(-135deg);
+}
+
+.prog-card:not(.is-open) {
+  padding-bottom: 18px;
+}
+
 .prog-chart {
   position: relative;
+  animation: prog-chart-in 0.25s ease;
+}
+
+.prog-chart__inner {
+  position: relative;
+}
+
+.prog-chart--scroll {
+  overflow-x: auto;
+  padding-top: 4px;
+}
+
+@media (max-width: 720px) {
+  .prog-chart {
+    overflow-x: auto;
+    padding-top: 4px;
+  }
+
+  .prog-chart__inner {
+    min-width: 640px;
+  }
+}
+
+@keyframes prog-chart-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
 }
 
 .prog-chart__svg {
