@@ -1966,10 +1966,13 @@ body::before {
   border: 1px solid var(--line);
   border-radius: 999px;
   background: var(--surface-sunken);
+  width: 540px;
   max-width: 100%;
+  flex: 0 1 auto;
   overflow-x: auto;
   scrollbar-width: thin;
   scrollbar-color: var(--line-strong) transparent;
+  scroll-behavior: smooth;
 }
 
 .match-nav__pills::-webkit-scrollbar {

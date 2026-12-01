@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { AthleteProfileCard } from "@/components/AthleteProfileCard";
 import { ExportPdfButton } from "@/components/ExportPdfButton";
 import { VideoLinksProvider } from "@/components/VideoLinksContext";
@@ -255,7 +255,37 @@ function MatchSwitcher({
   onChange: (id: string) => void;
   children?: React.ReactNode;
 }) {
-  const index = matches.findIndex((match) => match.id === activeId);
+  const pillsRef = useRef<HTMLDivElement>(null);
+  const [canScrollBack, setCanScrollBack] = useState(false);
+  const [canScrollForward, setCanScrollForward] = useState(false);
+
+  useEffect(() => {
+    const el = pillsRef.current;
+    if (!el) return;
+    const update = () => {
+      setCanScrollBack(el.scrollLeft > 1);
+      setCanScrollForward(el.scrollLeft + el.clientWidth < el.scrollWidth - 1);
+    };
+    update();
+    el.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      el.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, [matches.length]);
+
+  useEffect(() => {
+    const el = pillsRef.current;
+    const active = el?.querySelector(".match-nav__pill.is-active");
+    active?.scrollIntoView({ block: "nearest", inline: "nearest" });
+  }, [activeId]);
+
+  const scrollBy = (direction: number) => {
+    const el = pillsRef.current;
+    if (!el) return;
+    el.scrollBy({ left: direction * el.clientWidth * 0.8, behavior: "smooth" });
+  };
 
   return (
     <div className="match-nav">
@@ -263,13 +293,13 @@ function MatchSwitcher({
         <button
           type="button"
           className="match-nav__arrow"
-          onClick={() => onChange(matches[index - 1].id)}
-          disabled={index <= 0}
-          aria-label="Previous match"
+          onClick={() => scrollBy(-1)}
+          disabled={!canScrollBack}
+          aria-label="Scroll matches back"
         >
           <span aria-hidden="true">‹</span>
         </button>
-        <div className="match-nav__pills">
+        <div className="match-nav__pills" ref={pillsRef}>
           {matches.map((match) => (
             <button
               key={match.id}
@@ -289,9 +319,9 @@ function MatchSwitcher({
         <button
           type="button"
           className="match-nav__arrow"
-          onClick={() => onChange(matches[index + 1].id)}
-          disabled={index < 0 || index === matches.length - 1}
-          aria-label="Next match"
+          onClick={() => scrollBy(1)}
+          disabled={!canScrollForward}
+          aria-label="Scroll matches forward"
         >
           <span aria-hidden="true">›</span>
         </button>
