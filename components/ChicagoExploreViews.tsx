@@ -126,7 +126,7 @@ export function PossessionBoard({
           eyebrow="Of which"
           label="Turnovers"
           value={parts.turnover}
-          detail={`${percent(parts.turnover, parts.lostPlays)}% of lost plays · ${percent(parts.turnover, parts.total)}% of possessions`}
+          detail={`${percent(parts.turnover, parts.total)}% of possessions`}
           tone="turnover"
           games={games}
           unit="turnovers"
