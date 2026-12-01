@@ -31,6 +31,7 @@ function PossessionStat({
   tone,
   games,
   unit,
+  eyebrow,
 }: {
   label: string;
   value: number;
@@ -38,9 +39,11 @@ function PossessionStat({
   tone?: "retained" | "lost" | "turnover";
   games?: number;
   unit?: string;
+  eyebrow?: string;
 }) {
   return (
     <div className={`possession-stat${tone ? ` possession-stat--${tone}` : ""}`}>
+      {eyebrow ? <span className="possession-stat__eyebrow">{eyebrow}</span> : null}
       <span className="possession-stat__label">{label}</span>
       {games && unit ? (
         <CountLine value={value} unit={unit} games={games} />
@@ -110,25 +113,28 @@ export function PossessionBoard({
         detail={`${percent(parts.retained, parts.total)}% of possessions`}
         tone="retained"
       />
-      <PossessionStat
-        label="Lost plays"
-        value={parts.lostPlays}
-        detail={`${percent(parts.lostPlays, parts.total)}% of possessions`}
-        tone="lost"
-        games={games}
-        unit="lost plays"
-      />
-      <PossessionStat
-        label="Turnovers"
-        value={parts.turnover}
-        detail={`${percent(parts.turnover, parts.total)}% of possessions`}
-        tone="turnover"
-        games={games}
-        unit="turnovers"
-      />
+      <div className="possession-lost-group">
+        <PossessionStat
+          label="Lost plays"
+          value={parts.lostPlays}
+          detail={`${percent(parts.lostPlays, parts.total)}% of possessions`}
+          tone="lost"
+          games={games}
+          unit="lost plays"
+        />
+        <PossessionStat
+          eyebrow="Of which"
+          label="Turnovers"
+          value={parts.turnover}
+          detail={`${percent(parts.turnover, parts.lostPlays)}% of lost plays · ${percent(parts.turnover, parts.total)}% of possessions`}
+          tone="turnover"
+          games={games}
+          unit="turnovers"
+        />
+      </div>
       <div className="possession-charts">
         <PossessionBreakdown title="Lost play breakdown" rows={lostRows} scale={lostScale} />
-        <PossessionBreakdown title="Turnover breakdown" rows={turnoverRows} scale={turnoverScale} />
+        <PossessionBreakdown title="Turnover breakdown" rows={turnoverRows} scale={turnoverScale} nested />
       </div>
     </div>
   );
@@ -138,13 +144,16 @@ function PossessionBreakdown({
   title,
   rows,
   scale,
+  nested = false,
 }: {
   title: string;
   rows: { label: string; value: number; tone: string; clip?: ClipRef }[];
   scale: number;
+  nested?: boolean;
 }) {
   return (
-    <div className="possession-chart">
+    <div className={`possession-chart${nested ? " possession-chart--nested" : ""}`}>
+      {nested ? <span className="possession-chart__eyebrow">Subset of lost plays</span> : null}
       <h3 className="possession-chart__title">{title}</h3>
       <ul className="possession-rows">
         {rows.map((row) => (

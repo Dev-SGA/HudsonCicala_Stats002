@@ -1,5 +1,5 @@
 import { BRAND } from "@/lib/brand";
-import { clipRef, combinePassResults, formatCount, matchSummary, perGame, type ClipRef, type GameStats, type PassResultBreakdown } from "@/lib/stats";
+import { clipRef, combinePassResults, formatCount, isSeasonClipHref, matchSummary, perGame, type ClipRef, type GameStats, type PassResultBreakdown } from "@/lib/stats";
 
 type StatsGamePdfSheetProps = {
   stats: GameStats;
@@ -14,7 +14,7 @@ type PrintTone = "green" | "yellow" | "blue" | "mint" | "grey" | "pass-progressi
 type Tone = "blue" | "red" | "burnt" | "warn" | "pass-progressive" | "pass-neutral" | "pass-lost";
 
 function PdfPlay({ clip }: { clip?: ClipRef }) {
-  if (!clip?.hasClip) return null;
+  if (!clip?.hasClip || isSeasonClipHref(clip.href)) return null;
   const icon = (
     // eslint-disable-next-line @next/next/no-img-element
     <img src="/brand/play-icon.png" alt="" className="spdf-play__icon" width={14} height={14} />

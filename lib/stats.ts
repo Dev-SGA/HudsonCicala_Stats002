@@ -168,6 +168,37 @@ export function clipRef(videos: { label: string; url: string }[] | undefined, ..
   return { href: clip.url || undefined, hasClip: true };
 }
 
+/** Season clips are not consolidated: the href only names the clip, and a picker lists each match's link. */
+export const SEASON_CLIP_PREFIX = "#season-clip:";
+
+export function isSeasonClipHref(href: string | undefined): boolean {
+  return href?.startsWith(SEASON_CLIP_PREFIX) ?? false;
+}
+
+/** One entry per clip label recorded with a link in at least one match. */
+function seasonVideos(matches: MatchStats[]): { label: string; url: string }[] {
+  const seen = new Map<string, string>();
+  for (const match of matches) {
+    for (const video of match.videos ?? []) {
+      const key = normalizeClipLabel(video.label);
+      if (video.url && !seen.has(key)) seen.set(key, video.label);
+    }
+  }
+  return [...seen.values()].map((label) => ({ label, url: SEASON_CLIP_PREFIX + encodeURIComponent(label) }));
+}
+
+export type SeasonClipChoice = { id: string; label: string; logo: string; url: string; order: number };
+
+/** Matches that have a link for the clip named in a season href, in match order. */
+export function seasonClipChoices(matches: MatchStats[], href: string): { label: string; choices: SeasonClipChoice[] } {
+  const label = decodeURIComponent(href.slice(SEASON_CLIP_PREFIX.length));
+  const choices = matches.flatMap((match, index) => {
+    const url = clipUrl(match.videos, label);
+    return url ? [{ id: match.id, label: match.label, logo: match.logo, url, order: index + 1 }] : [];
+  });
+  return { label, choices };
+}
+
 /** Whole numbers stay as they are; averages show one decimal. */
 export function formatCount(value: number): string {
   if (Number.isInteger(value)) return String(value);
@@ -277,6 +308,7 @@ export function seasonMatch(matches: MatchStats[]): MatchStats {
       duelTurnover: matches.reduce((sum, match) => sum + (match.possessions.duelTurnover ?? 0), 0),
       videoLink: "",
     },
+    videos: seasonVideos(matches),
     duels: duels.length > 0 ? duels.reduce(addDuels) : null,
     games: matches.length,
   };

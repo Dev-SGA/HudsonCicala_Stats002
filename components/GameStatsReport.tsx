@@ -11,6 +11,7 @@ import { PossessionBoard, StatsHeroSideboard } from "@/components/ChicagoExplore
 import { CountLine } from "@/components/CountLine";
 import { TopicsBoard, type Topic } from "@/components/TopicsBoard";
 import { ProgressView } from "@/components/ProgressView";
+import { SeasonClipPicker } from "@/components/SeasonClipPicker";
 import { BRAND } from "@/lib/brand";
 import {
   clipRef,
@@ -475,6 +476,7 @@ export function GameStatsReport({ report }: GameStatsReportProps) {
                     <SeasonModeToggle mode={seasonMode} onChange={setSeasonMode} />
                   </div>
                   <TopicsBoard topics={topics} minutes={undefined} projected={false} onProjectedChange={setProjected} heading="Season breakdown" />
+                  <SeasonClipPicker matches={matches} />
                 </>
               ) : (
                 <>
