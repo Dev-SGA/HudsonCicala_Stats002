@@ -1939,10 +1939,12 @@ body::before {
 
 .view-panel {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 16px;
 }
 
 .match-nav {
+  min-width: 0;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -1966,22 +1968,37 @@ body::before {
   border: 1px solid var(--line);
   border-radius: 999px;
   background: var(--surface-sunken);
-  width: 540px;
   max-width: 100%;
-  flex: 0 1 auto;
   overflow-x: auto;
-  scrollbar-width: thin;
-  scrollbar-color: var(--line-strong) transparent;
+  scrollbar-width: none;
   scroll-behavior: smooth;
 }
 
 .match-nav__pills::-webkit-scrollbar {
-  height: 6px;
+  display: none;
 }
 
-.match-nav__pills::-webkit-scrollbar-thumb {
-  border-radius: 999px;
-  background: var(--line-strong);
+.match-nav__session .match-nav__pills {
+  flex: 1 1 auto;
+  min-width: 0;
+  --fade-start: 0px;
+  --fade-end: 0px;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 var(--fade-start), #000 calc(100% - var(--fade-end)), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 var(--fade-start), #000 calc(100% - var(--fade-end)), transparent 100%);
+}
+
+.match-nav__session .match-nav__pills.can-back {
+  --fade-start: 28px;
+}
+
+.match-nav__session .match-nav__pills.can-forward {
+  --fade-end: 28px;
+}
+
+.match-nav__session .match-nav__pill {
+  justify-content: center;
+  min-width: 118px;
+  padding: 8px 12px;
 }
 
 .match-nav__pill {
@@ -2026,9 +2043,10 @@ body::before {
   display: grid;
   place-items: center;
   flex: 0 0 auto;
-  width: 32px;
-  height: 32px;
+  width: 38px;
+  height: 38px;
   border: 1px solid var(--line-strong);
+  background: var(--surface-sunken);
   border-radius: 999px;
   color: var(--text);
   font-size: 22px;

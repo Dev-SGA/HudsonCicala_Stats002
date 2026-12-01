@@ -277,8 +277,12 @@ function MatchSwitcher({
 
   useEffect(() => {
     const el = pillsRef.current;
-    const active = el?.querySelector(".match-nav__pill.is-active");
-    active?.scrollIntoView({ block: "nearest", inline: "nearest" });
+    const active = el?.querySelector<HTMLElement>(".match-nav__pill.is-active");
+    if (!el || !active) return;
+    const start = active.offsetLeft - el.offsetLeft;
+    const end = start + active.offsetWidth;
+    if (start < el.scrollLeft + 24) el.scrollTo({ left: start - 24 });
+    else if (end > el.scrollLeft + el.clientWidth - 24) el.scrollTo({ left: end - el.clientWidth + 24 });
   }, [activeId]);
 
   const scrollBy = (direction: number) => {
@@ -299,7 +303,10 @@ function MatchSwitcher({
         >
           <span aria-hidden="true">‹</span>
         </button>
-        <div className="match-nav__pills" ref={pillsRef}>
+        <div
+          className={`match-nav__pills${canScrollBack ? " can-back" : ""}${canScrollForward ? " can-forward" : ""}`}
+          ref={pillsRef}
+        >
           {matches.map((match) => (
             <button
               key={match.id}
