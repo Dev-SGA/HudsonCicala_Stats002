@@ -313,6 +313,7 @@ function MatchSwitcher({
                 <img src={match.logo} alt="" className="club-logo club-logo--pill" />
               ) : null}
               {match.shortLabel}
+              {match.provisional ? <span className="match-nav__pill-star" title="Incomplete data">*</span> : null}
             </button>
           ))}
         </div>

@@ -58,6 +58,8 @@ export type MatchStats = {
   videos?: { label: string; url: string }[];
   duels: DuelBlock | null;
   games?: number;
+  /** Data is incomplete (e.g. pressure split still missing). */
+  provisional?: boolean;
   /** Minutes played, when shorter than a full match. */
   minutes?: number;
   /** Numbers projected to a full match. */

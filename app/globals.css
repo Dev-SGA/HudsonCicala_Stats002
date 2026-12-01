@@ -2015,6 +2015,13 @@ body::before {
   color: var(--sga-white);
 }
 
+.match-nav__pill-star {
+  margin-left: 1px;
+  color: var(--tone-burnt-yellow);
+  font-size: 13px;
+  line-height: 1;
+}
+
 .match-nav__arrow {
   display: grid;
   place-items: center;
