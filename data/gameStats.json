@@ -68,34 +68,6 @@
       }
     },
     {
-      "id": "club-ohio",
-      "kind": "session",
-      "label": "vs Club Ohio",
-      "shortLabel": "Club Ohio",
-      "logo": "/clubs/club-ohio.png",
-      "provisional": true,
-      "goals": 0,
-      "assists": 0,
-      "passesUnderPressure": { "total": 81, "underPressure": 0, "notUnderPressure": 81, "videoLink": "" },
-      "passResults": {
-        "underPressure": { "progressive": 0, "neutral": 0, "lost": 0, "turnovers": 0 },
-        "notUnderPressure": { "progressive": 21, "neutral": 51, "lost": 9, "turnovers": 8 },
-        "videoLink": ""
-      },
-      "possessions": { "total": 89, "lostBalls": 6, "wrongPasses": 9, "lostPlays": 15, "passTurnover": 8, "duelTurnover": 4, "videoLink": "" },
-      "videos": [],
-      "duels": {
-        "offensiveWon": { "actions": 1, "good": 0, "bad": 0 },
-        "offensiveLost": { "actions": 6, "good": 0, "bad": 0 },
-        "fouled": { "actions": 0, "good": 0, "bad": 0 },
-        "defensiveWon": { "actions": 1, "good": 0, "bad": 0 },
-        "defensiveLost": { "actions": 2, "good": 0, "bad": 0 },
-        "fouls": { "actions": 0, "good": 0, "bad": 0 },
-        "interception": { "actions": 16, "good": 0, "bad": 0 },
-        "recovery": { "actions": 9, "good": 0, "bad": 0 }
-      }
-    },
-    {
       "id": "hoosier-premier",
       "kind": "session",
       "label": "vs Hoosier Premier",
@@ -205,6 +177,34 @@
         "fouls": { "actions": 0, "good": 0, "bad": 0 },
         "interception": { "actions": 8, "good": 0, "bad": 0 },
         "recovery": { "actions": 5, "good": 0, "bad": 0 }
+      }
+    },
+    {
+      "id": "club-ohio",
+      "kind": "session",
+      "label": "vs Club Ohio",
+      "shortLabel": "Club Ohio",
+      "logo": "/clubs/club-ohio.png",
+      "provisional": true,
+      "goals": 0,
+      "assists": 0,
+      "passesUnderPressure": { "total": 81, "underPressure": 0, "notUnderPressure": 81, "videoLink": "" },
+      "passResults": {
+        "underPressure": { "progressive": 0, "neutral": 0, "lost": 0, "turnovers": 0 },
+        "notUnderPressure": { "progressive": 21, "neutral": 51, "lost": 9, "turnovers": 8 },
+        "videoLink": ""
+      },
+      "possessions": { "total": 89, "lostBalls": 6, "wrongPasses": 9, "lostPlays": 15, "passTurnover": 8, "duelTurnover": 4, "videoLink": "" },
+      "videos": [],
+      "duels": {
+        "offensiveWon": { "actions": 1, "good": 0, "bad": 0 },
+        "offensiveLost": { "actions": 6, "good": 0, "bad": 0 },
+        "fouled": { "actions": 0, "good": 0, "bad": 0 },
+        "defensiveWon": { "actions": 1, "good": 0, "bad": 0 },
+        "defensiveLost": { "actions": 2, "good": 0, "bad": 0 },
+        "fouls": { "actions": 0, "good": 0, "bad": 0 },
+        "interception": { "actions": 16, "good": 0, "bad": 0 },
+        "recovery": { "actions": 9, "good": 0, "bad": 0 }
       }
     },
     {

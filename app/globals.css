@@ -1857,6 +1857,7 @@ body::before {
     min-width: 0;
   }
 
+
   .athlete-column {
     position: static;
   }
@@ -1950,6 +1951,10 @@ body::before {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+}
+
+.match-nav.match-nav--season {
+  justify-content: flex-end;
 }
 
 .match-nav__session {
@@ -2241,6 +2246,7 @@ body::before {
   .match-nav__pill {
     padding: 5px 8px;
   }
+
 
   .stats-board {
     grid-template-columns: 1fr;
@@ -3348,5 +3354,12 @@ body::before {
 
   .pass-row__track {
     display: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .view-tabs .match-nav__pill {
+    padding: 8px 12px;
+    font-size: 12px;
   }
 }
