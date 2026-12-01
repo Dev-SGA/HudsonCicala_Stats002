@@ -3363,3 +3363,13 @@ body::before {
     font-size: 12px;
   }
 }
+
+.prog-minutes {
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.progress__note-star {
+  color: var(--tone-burnt-yellow);
+  font-weight: 800;
+}

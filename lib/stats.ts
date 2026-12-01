@@ -355,6 +355,8 @@ export type ProgressPoint = {
   /** Success rate in percent (0-100). */
   rate?: number;
   rateDetail?: string;
+  /** Minutes played, when shorter than a full match. */
+  minutes?: number;
 };
 
 export type ProgressMetric = {
@@ -373,6 +375,7 @@ export function progressMetrics(matches: MatchStats[]): ProgressMetric[] {
     label: match.label,
     shortLabel: match.shortLabel,
     logo: match.logo,
+    minutes: match.minutes,
   });
   const everyDuels = matches.every((match) => match.duels != null);
 

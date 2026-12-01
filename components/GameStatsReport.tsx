@@ -410,7 +410,7 @@ export function GameStatsReport({ report }: GameStatsReportProps) {
   const [matchId, setMatchId] = useState(initialMatchId);
   const match = matches.find((item) => item.id === matchId) ?? matches[0];
   const [projected, setProjected] = useState(false);
-  useEffect(() => setProjected(false), [match.id]);
+  useEffect(() => setProjected(Boolean(match.minutes && match.minutes < 90)), [match.id, match.minutes]);
   const displayMatch = match.minutes && projected ? projectedMatch(match) : match;
   const activeStats = tab === "season" ? season : displayMatch;
   const exportStats: GameStats = useMemo(() => toGameStats(report, activeStats), [report, activeStats]);

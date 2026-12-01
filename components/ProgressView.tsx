@@ -349,6 +349,18 @@ function TrendChart({ metric, focus }: { metric: ProgressMetric; focus: Focus })
                   opacity={hover == null || active ? 1 : 0.5}
                 />
               ) : null}
+              {point.minutes != null && point.minutes < 90 ? (
+                <text
+                  x={cx + 15}
+                  y={baseY + 15}
+                  textAnchor="middle"
+                  className="prog-minutes"
+                  fill="#e0a82e"
+                  opacity={hover == null || active ? 1 : 0.5}
+                >
+                  *
+                </text>
+              ) : null}
               <rect
                 data-hit=""
                 x={cx - colW / 2}
@@ -381,6 +393,7 @@ function TrendChart({ metric, focus }: { metric: ProgressMetric; focus: Focus })
               <p className="prog-tip__title">{hovered.label}</p>
               <p className="prog-tip__sub">
                 Match {hover + 1} of {count}
+                {hovered.minutes != null && hovered.minutes < 90 ? ` · played ${hovered.minutes}'` : ""}
               </p>
             </div>
           </div>
@@ -588,7 +601,7 @@ export function ProgressView({ matches, initialFocus = "volume" }: { matches: Ma
       <p className="progress__note">
         Volume is the raw count per match; rate is the percentage split (success rate or share of the total).
         The dotted line marks the average of the highlighted series. Only metrics recorded in every match are
-        shown.
+        shown. <span className="progress__note-star">*</span> played fewer than 90 minutes.
       </p>
     </section>
   );
