@@ -123,7 +123,7 @@ export function PossessionBoard({
           unit="lost plays"
         />
         <PossessionStat
-          eyebrow="Of which"
+          eyebrow="Included on lost plays"
           label="Turnovers"
           value={parts.turnover}
           detail={`${percent(parts.turnover, parts.total)}% of possessions`}
