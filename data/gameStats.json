@@ -21,11 +21,11 @@
       "assists": 0,
       "passesUnderPressure": { "total": 96, "underPressure": 76, "notUnderPressure": 20, "videoLink": "" },
       "passResults": {
-        "underPressure": { "progressive": 15, "neutral": 47, "lost": 14, "turnovers": 3 },
+        "underPressure": { "progressive": 15, "neutral": 47, "lost": 14, "turnovers": 9 },
         "notUnderPressure": { "progressive": 9, "neutral": 10, "lost": 1, "turnovers": 1 },
         "videoLink": ""
       },
-      "possessions": { "total": 104, "lostBalls": 6, "wrongPasses": 15, "lostPlays": 21, "passTurnover": 4, "duelTurnover": 3, "videoLink": "" },
+      "possessions": { "total": 104, "lostBalls": 6, "wrongPasses": 15, "lostPlays": 21, "passTurnover": 10, "duelTurnover": 3, "videoLink": "" },
       "videos": [],
       "duels": {
         "offensiveWon": { "actions": 3, "good": 0, "bad": 0 },
