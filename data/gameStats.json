@@ -182,13 +182,12 @@
       "label": "vs Club Ohio",
       "shortLabel": "Club Ohio",
       "logo": "/clubs/club-ohio.png",
-      "provisional": true,
       "goals": 0,
       "assists": 0,
-      "passesUnderPressure": { "total": 81, "underPressure": 0, "notUnderPressure": 81, "videoLink": "" },
+      "passesUnderPressure": { "total": 81, "underPressure": 60, "notUnderPressure": 21, "videoLink": "" },
       "passResults": {
-        "underPressure": { "progressive": 0, "neutral": 0, "lost": 0, "turnovers": 0 },
-        "notUnderPressure": { "progressive": 21, "neutral": 51, "lost": 9, "turnovers": 8 },
+        "underPressure": { "progressive": 17, "neutral": 34, "lost": 9, "turnovers": 8 },
+        "notUnderPressure": { "progressive": 4, "neutral": 17, "lost": 0, "turnovers": 0 },
         "videoLink": ""
       },
       "possessions": { "total": 89, "lostBalls": 6, "wrongPasses": 9, "lostPlays": 15, "passTurnover": 8, "duelTurnover": 4, "videoLink": "" },
