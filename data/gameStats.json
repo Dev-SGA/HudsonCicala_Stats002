@@ -99,17 +99,16 @@
       "label": "vs Indy Eleven",
       "shortLabel": "Indy Eleven",
       "logo": "/clubs/indy-eleven.png",
-      "provisional": true,
       "minutes": 79,
       "goals": 0,
       "assists": 0,
-      "passesUnderPressure": { "total": 77, "underPressure": 0, "notUnderPressure": 77, "videoLink": "" },
+      "passesUnderPressure": { "total": 77, "underPressure": 54, "notUnderPressure": 23, "videoLink": "" },
       "passResults": {
-        "underPressure": { "progressive": 0, "neutral": 0, "lost": 0, "turnovers": 0 },
-        "notUnderPressure": { "progressive": 17, "neutral": 43, "lost": 17, "turnovers": 8 },
+        "underPressure": { "progressive": 12, "neutral": 27, "lost": 15, "turnovers": 7 },
+        "notUnderPressure": { "progressive": 8, "neutral": 12, "lost": 3, "turnovers": 1 },
         "videoLink": ""
       },
-      "possessions": { "total": 80, "lostBalls": 2, "wrongPasses": 17, "lostPlays": 19, "passTurnover": 8, "duelTurnover": 2, "videoLink": "" },
+      "possessions": { "total": 80, "lostBalls": 2, "wrongPasses": 18, "lostPlays": 20, "passTurnover": 8, "duelTurnover": 2, "videoLink": "" },
       "videos": [],
       "duels": {
         "offensiveWon": { "actions": 2, "good": 0, "bad": 0 },
