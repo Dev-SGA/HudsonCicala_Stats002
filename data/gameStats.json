@@ -18,7 +18,7 @@
       "shortLabel": "AC Grand Rapids",
       "logo": "/clubs/ac-grand-rapids.png",
       "goals": 0,
-      "assists": 0,
+      "assists": 1,
       "passesUnderPressure": { "total": 96, "underPressure": 76, "notUnderPressure": 20, "videoLink": "" },
       "passResults": {
         "underPressure": { "progressive": 15, "neutral": 47, "lost": 14, "turnovers": 9 },
@@ -127,13 +127,12 @@
       "label": "vs Michigan Wolves",
       "shortLabel": "Michigan Wolves",
       "logo": "/clubs/michigan-wolves.png",
-      "provisional": true,
       "goals": 0,
-      "assists": 0,
-      "passesUnderPressure": { "total": 42, "underPressure": 0, "notUnderPressure": 42, "videoLink": "" },
+      "assists": 1,
+      "passesUnderPressure": { "total": 42, "underPressure": 31, "notUnderPressure": 11, "videoLink": "" },
       "passResults": {
-        "underPressure": { "progressive": 0, "neutral": 0, "lost": 0, "turnovers": 0 },
-        "notUnderPressure": { "progressive": 14, "neutral": 21, "lost": 7, "turnovers": 3 },
+        "underPressure": { "progressive": 9, "neutral": 20, "lost": 2, "turnovers": 0 },
+        "notUnderPressure": { "progressive": 5, "neutral": 1, "lost": 5, "turnovers": 3 },
         "videoLink": ""
       },
       "possessions": { "total": 45, "lostBalls": 1, "wrongPasses": 7, "lostPlays": 8, "passTurnover": 3, "duelTurnover": 0, "videoLink": "" },
