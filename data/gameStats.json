@@ -154,17 +154,16 @@
       "label": "vs Minnesota United",
       "shortLabel": "Minnesota United",
       "logo": "/clubs/minnesota-united.png",
-      "provisional": true,
       "minutes": 82,
       "goals": 0,
       "assists": 0,
-      "passesUnderPressure": { "total": 73, "underPressure": 0, "notUnderPressure": 73, "videoLink": "" },
+      "passesUnderPressure": { "total": 73, "underPressure": 55, "notUnderPressure": 18, "videoLink": "" },
       "passResults": {
-        "underPressure": { "progressive": 0, "neutral": 0, "lost": 0, "turnovers": 0 },
-        "notUnderPressure": { "progressive": 10, "neutral": 53, "lost": 10, "turnovers": 6 },
+        "underPressure": { "progressive": 5, "neutral": 41, "lost": 9, "turnovers": 5 },
+        "notUnderPressure": { "progressive": 6, "neutral": 11, "lost": 1, "turnovers": 1 },
         "videoLink": ""
       },
-      "possessions": { "total": 76, "lostBalls": 3, "wrongPasses": 10, "lostPlays": 13, "passTurnover": 6, "duelTurnover": 1, "videoLink": "" },
+      "possessions": { "total": 76, "lostBalls": 3, "wrongPasses": 10, "lostPlays": 13, "passTurnover": 6, "duelTurnover": 2, "videoLink": "" },
       "videos": [],
       "duels": {
         "offensiveWon": { "actions": 3, "good": 0, "bad": 0 },
