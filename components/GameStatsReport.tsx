@@ -308,22 +308,36 @@ function MatchSwitcher({
           className={`match-nav__pills${canScrollBack ? " can-back" : ""}${canScrollForward ? " can-forward" : ""}`}
           ref={pillsRef}
         >
-          {matches.map((match) => (
-            <button
-              key={match.id}
-              type="button"
-              className={`match-nav__pill${match.id === activeId ? " is-active" : ""}`}
-              aria-pressed={match.id === activeId}
-              onClick={() => onChange(match.id)}
-            >
-              {match.logo ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={match.logo} alt="" className="club-logo club-logo--pill" />
-              ) : null}
-              {match.shortLabel}
-              {match.provisional ? <span className="match-nav__pill-star" title="Incomplete data">*</span> : null}
-            </button>
-          ))}
+          {matches.map((match) =>
+            match.placeholder ? (
+              <span
+                key={match.id}
+                className="match-nav__pill match-nav__pill--placeholder"
+                title={`${match.label} — no data recorded`}
+              >
+                {match.logo ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={match.logo} alt="" className="club-logo club-logo--pill" />
+                ) : null}
+                {match.shortLabel}
+              </span>
+            ) : (
+              <button
+                key={match.id}
+                type="button"
+                className={`match-nav__pill${match.id === activeId ? " is-active" : ""}`}
+                aria-pressed={match.id === activeId}
+                onClick={() => onChange(match.id)}
+              >
+                {match.logo ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={match.logo} alt="" className="club-logo club-logo--pill" />
+                ) : null}
+                {match.shortLabel}
+                {match.provisional ? <span className="match-nav__pill-star" title="Incomplete data">*</span> : null}
+              </button>
+            ),
+          )}
         </div>
         <button
           type="button"
@@ -403,10 +417,11 @@ export function GameStatsReport({ report }: GameStatsReportProps) {
   const { player, meta, matches } = report;
   const [tab, setTab] = useState<"match" | "season" | "progress">("match");
   const [seasonMode, setSeasonMode] = useState<SeasonMode>("total");
+  const dataMatches = useMemo(() => matches.filter((item) => !item.placeholder), [matches]);
   const season = useMemo(() => {
-    const base = seasonMatch(matches);
+    const base = seasonMatch(dataMatches);
     return seasonMode === "perGame" ? perGameMatch(base) : { ...base, games: undefined };
-  }, [matches, seasonMode]);
+  }, [dataMatches, seasonMode]);
   const initialMatchId = matches.find((match) => match.kind === "session")?.id ?? matches[0]?.id ?? "";
   const [matchId, setMatchId] = useState(initialMatchId);
   const match = matches.find((item) => item.id === matchId) ?? matches[0];
@@ -469,14 +484,14 @@ export function GameStatsReport({ report }: GameStatsReportProps) {
                 ))}
               </div>
               {tab === "progress" ? (
-                <ProgressView matches={matches} />
+                <ProgressView matches={dataMatches} />
               ) : tab === "season" ? (
                 <>
                   <div className="match-nav match-nav--season">
                     <SeasonModeToggle mode={seasonMode} onChange={setSeasonMode} />
                   </div>
                   <TopicsBoard topics={topics} minutes={undefined} projected={false} onProjectedChange={setProjected} heading="Season breakdown" />
-                  <SeasonClipPicker matches={matches} />
+                  <SeasonClipPicker matches={dataMatches} />
                 </>
               ) : (
                 <>

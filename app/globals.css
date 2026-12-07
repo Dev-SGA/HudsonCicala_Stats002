@@ -3587,3 +3587,12 @@ body::before {
   }
 }
 
+.match-nav__pill--placeholder {
+  cursor: default;
+  opacity: 0.55;
+}
+
+.match-nav__pill--placeholder .club-logo--pill {
+  filter: grayscale(1);
+}
+

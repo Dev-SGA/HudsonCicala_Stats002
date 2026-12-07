@@ -60,6 +60,8 @@ export type MatchStats = {
   games?: number;
   /** Data is incomplete (e.g. pressure split still missing). */
   provisional?: boolean;
+  /** No data recorded — shown in the match bar as a non-clickable marker only. */
+  placeholder?: boolean;
   /** Minutes played, when shorter than a full match. */
   minutes?: number;
   /** Numbers projected to a full match. */
