@@ -715,13 +715,12 @@
       "label": "vs San Diego FC (Fest)",
       "shortLabel": "San Diego FC",
       "logo": "/clubs/san-diego-fc.png",
-      "provisional": true,
       "goals": 0,
       "assists": 0,
-      "passesUnderPressure": { "total": 62, "underPressure": 0, "notUnderPressure": 62, "videoLink": "" },
+      "passesUnderPressure": { "total": 62, "underPressure": 54, "notUnderPressure": 8, "videoLink": "" },
       "passResults": {
-        "underPressure": { "progressive": 0, "neutral": 0, "lost": 0, "turnovers": 0 },
-        "notUnderPressure": { "progressive": 14, "neutral": 40, "lost": 8, "turnovers": 7 },
+        "underPressure": { "progressive": 16, "neutral": 31, "lost": 7, "turnovers": 6 },
+        "notUnderPressure": { "progressive": 0, "neutral": 7, "lost": 1, "turnovers": 1 },
         "videoLink": ""
       },
       "possessions": { "total": 67, "lostBalls": 3, "wrongPasses": 8, "lostPlays": 11, "passTurnover": 7, "duelTurnover": 3, "videoLink": "" },
