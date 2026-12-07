@@ -753,7 +753,17 @@
         "videoLink": ""
       },
       "possessions": { "total": 79, "lostBalls": 2, "wrongPasses": 6, "lostPlays": 8, "passTurnover": 3, "duelTurnover": 1, "videoLink": "" },
-      "videos": [],
+      "videos": [
+        { "label": "Turnover Passes", "url": "https://drive.google.com/file/d/1MyMJQNsLmr5TuMq1gx9e6o4ah421T4GC/view?usp=drive_link" },
+        { "label": "Turnover Duels", "url": "https://drive.google.com/file/d/1m-X4ildvzc0TV6yssT8CLByQgUleJNRv/view?usp=drive_link" },
+        { "label": "Recoveries", "url": "https://drive.google.com/file/d/1-9fxpk3mUPgdVUI2utJzMwXwnP5jfYYl/view?usp=drive_link" },
+        { "label": "Progressive Passes", "url": "https://drive.google.com/file/d/17Uje64IvJ3ZjnFXkEfxlIzRQQrYJfjWC/view?usp=drive_link" },
+        { "label": "Off. Duels Won", "url": "https://drive.google.com/file/d/1-8u5bssxmOLz8pjAep3JwZdclqo3F0tK/view?usp=drive_link" },
+        { "label": "Off. Duels Lost", "url": "https://drive.google.com/file/d/18k_CNePsSY3RuCB8vQXZp6emSU8MDgN6/view?usp=drive_link" },
+        { "label": "Interceptions", "url": "https://drive.google.com/file/d/1qCkD2k_cl4j-0PcIeL0XzKUEEr2G001h/view?usp=drive_link" },
+        { "label": "Def. Duels Won", "url": "https://drive.google.com/file/d/1aPsDXYV1YlL9BCWPcyVmcly7zsGOBftk/view?usp=drive_link" },
+        { "label": "Def. Duels Lost", "url": "https://drive.google.com/file/d/1hXQMJavuARIKjSzJFU7SOemNoXMN6ACR/view?usp=drive_link" }
+      ],
       "duels": {
         "offensiveWon": { "actions": 3, "good": 0, "bad": 0 },
         "offensiveLost": { "actions": 2, "good": 0, "bad": 0 },
