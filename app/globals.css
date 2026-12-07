@@ -3626,3 +3626,11 @@ body::before {
   filter: grayscale(1);
 }
 
+.prog-event {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+

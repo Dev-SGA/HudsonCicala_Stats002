@@ -60,6 +60,8 @@ export type MatchStats = {
   games?: number;
   /** Data is incomplete (e.g. pressure split still missing). */
   provisional?: boolean;
+  /** Tournament or event the match belongs to. */
+  event?: string;
   /** No data recorded — shown in the match bar as a non-clickable marker only. */
   placeholder?: boolean;
   /** Minutes played, when shorter than a full match. */
@@ -391,6 +393,7 @@ export type ProgressPoint = {
   rateDetail?: string;
   /** Minutes played, when shorter than a full match. */
   minutes?: number;
+  event?: string;
 };
 
 export type ProgressMetric = {
@@ -410,6 +413,7 @@ export function progressMetrics(matches: MatchStats[]): ProgressMetric[] {
     shortLabel: match.shortLabel,
     logo: match.logo,
     minutes: match.minutes,
+    event: match.event,
   });
   const everyDuels = matches.every((match) => match.duels != null);
 

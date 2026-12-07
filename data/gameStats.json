@@ -711,6 +711,7 @@
     },
     {
       "id": "san-diego-fc",
+      "event": "Fest",
       "kind": "session",
       "label": "vs San Diego FC (Fest)",
       "shortLabel": "San Diego FC",
@@ -738,6 +739,7 @@
     },
     {
       "id": "fc-dallas",
+      "event": "Fest",
       "kind": "session",
       "label": "vs FC Dallas (Fest)",
       "shortLabel": "FC Dallas",
