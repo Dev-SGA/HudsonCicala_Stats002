@@ -710,34 +710,6 @@
       }
     },
     {
-      "id": "fc-dallas",
-      "kind": "session",
-      "label": "vs FC Dallas (Fest)",
-      "shortLabel": "FC Dallas",
-      "logo": "/clubs/fc-dallas.png",
-      "provisional": true,
-      "goals": 0,
-      "assists": 0,
-      "passesUnderPressure": { "total": 73, "underPressure": 0, "notUnderPressure": 73, "videoLink": "" },
-      "passResults": {
-        "underPressure": { "progressive": 0, "neutral": 0, "lost": 0, "turnovers": 0 },
-        "notUnderPressure": { "progressive": 22, "neutral": 45, "lost": 6, "turnovers": 3 },
-        "videoLink": ""
-      },
-      "possessions": { "total": 79, "lostBalls": 2, "wrongPasses": 6, "lostPlays": 8, "passTurnover": 3, "duelTurnover": 1, "videoLink": "" },
-      "videos": [],
-      "duels": {
-        "offensiveWon": { "actions": 3, "good": 0, "bad": 0 },
-        "offensiveLost": { "actions": 2, "good": 0, "bad": 0 },
-        "fouled": { "actions": 0, "good": 0, "bad": 0 },
-        "defensiveWon": { "actions": 5, "good": 0, "bad": 0 },
-        "defensiveLost": { "actions": 3, "good": 0, "bad": 0 },
-        "fouls": { "actions": 0, "good": 0, "bad": 0 },
-        "interception": { "actions": 4, "good": 0, "bad": 0 },
-        "recovery": { "actions": 6, "good": 0, "bad": 0 }
-      }
-    },
-    {
       "id": "san-diego-fc",
       "kind": "session",
       "label": "vs San Diego FC (Fest)",
@@ -763,6 +735,34 @@
         "fouls": { "actions": 0, "good": 0, "bad": 0 },
         "interception": { "actions": 4, "good": 0, "bad": 0 },
         "recovery": { "actions": 10, "good": 0, "bad": 0 }
+      }
+    },
+    {
+      "id": "fc-dallas",
+      "kind": "session",
+      "label": "vs FC Dallas (Fest)",
+      "shortLabel": "FC Dallas",
+      "logo": "/clubs/fc-dallas.png",
+      "provisional": true,
+      "goals": 0,
+      "assists": 0,
+      "passesUnderPressure": { "total": 73, "underPressure": 0, "notUnderPressure": 73, "videoLink": "" },
+      "passResults": {
+        "underPressure": { "progressive": 0, "neutral": 0, "lost": 0, "turnovers": 0 },
+        "notUnderPressure": { "progressive": 22, "neutral": 45, "lost": 6, "turnovers": 3 },
+        "videoLink": ""
+      },
+      "possessions": { "total": 79, "lostBalls": 2, "wrongPasses": 6, "lostPlays": 8, "passTurnover": 3, "duelTurnover": 1, "videoLink": "" },
+      "videos": [],
+      "duels": {
+        "offensiveWon": { "actions": 3, "good": 0, "bad": 0 },
+        "offensiveLost": { "actions": 2, "good": 0, "bad": 0 },
+        "fouled": { "actions": 0, "good": 0, "bad": 0 },
+        "defensiveWon": { "actions": 5, "good": 0, "bad": 0 },
+        "defensiveLost": { "actions": 3, "good": 0, "bad": 0 },
+        "fouls": { "actions": 0, "good": 0, "bad": 0 },
+        "interception": { "actions": 4, "good": 0, "bad": 0 },
+        "recovery": { "actions": 6, "good": 0, "bad": 0 }
       }
     }
   ]
