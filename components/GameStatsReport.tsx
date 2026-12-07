@@ -422,7 +422,7 @@ export function GameStatsReport({ report }: GameStatsReportProps) {
     const base = seasonMatch(dataMatches);
     return seasonMode === "perGame" ? perGameMatch(base) : { ...base, games: undefined };
   }, [dataMatches, seasonMode]);
-  const initialMatchId = matches.find((match) => match.kind === "session")?.id ?? matches[0]?.id ?? "";
+  const initialMatchId = [...matches].reverse().find((match) => match.kind === "session" && !match.placeholder)?.id ?? matches[0]?.id ?? "";
   const [matchId, setMatchId] = useState(initialMatchId);
   const match = matches.find((item) => item.id === matchId) ?? matches[0];
   const [projected, setProjected] = useState(false);
