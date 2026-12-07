@@ -742,13 +742,12 @@
       "label": "vs FC Dallas (Fest)",
       "shortLabel": "FC Dallas",
       "logo": "/clubs/fc-dallas.png",
-      "provisional": true,
       "goals": 0,
       "assists": 0,
-      "passesUnderPressure": { "total": 73, "underPressure": 0, "notUnderPressure": 73, "videoLink": "" },
+      "passesUnderPressure": { "total": 73, "underPressure": 63, "notUnderPressure": 10, "videoLink": "" },
       "passResults": {
-        "underPressure": { "progressive": 0, "neutral": 0, "lost": 0, "turnovers": 0 },
-        "notUnderPressure": { "progressive": 22, "neutral": 45, "lost": 6, "turnovers": 3 },
+        "underPressure": { "progressive": 19, "neutral": 38, "lost": 6, "turnovers": 3 },
+        "notUnderPressure": { "progressive": 3, "neutral": 7, "lost": 0, "turnovers": 0 },
         "videoLink": ""
       },
       "possessions": { "total": 79, "lostBalls": 2, "wrongPasses": 6, "lostPlays": 8, "passTurnover": 3, "duelTurnover": 1, "videoLink": "" },
