@@ -683,30 +683,31 @@
     },
     {
       "id": "ny-city",
+      "event": "Fest",
       "kind": "session",
-      "label": "vs NY City",
+      "label": "vs New York City FC (Fest)",
       "shortLabel": "NY City",
       "logo": "/clubs/ny-city.png",
-      "placeholder": true,
+      "provisional": true,
       "goals": 0,
       "assists": 0,
-      "passesUnderPressure": { "total": 0, "underPressure": 0, "notUnderPressure": 0, "videoLink": "" },
+      "passesUnderPressure": { "total": 48, "underPressure": 0, "notUnderPressure": 48, "videoLink": "" },
       "passResults": {
         "underPressure": { "progressive": 0, "neutral": 0, "lost": 0, "turnovers": 0 },
-        "notUnderPressure": { "progressive": 0, "neutral": 0, "lost": 0, "turnovers": 0 },
+        "notUnderPressure": { "progressive": 18, "neutral": 26, "lost": 4, "turnovers": 1 },
         "videoLink": ""
       },
-      "possessions": { "total": 0, "lostBalls": 0, "wrongPasses": 0, "lostPlays": 0, "passTurnover": 0, "duelTurnover": 0, "videoLink": "" },
+      "possessions": { "total": 49, "lostBalls": 1, "wrongPasses": 4, "lostPlays": 5, "passTurnover": 1, "duelTurnover": 1, "videoLink": "" },
       "videos": [],
       "duels": {
         "offensiveWon": { "actions": 0, "good": 0, "bad": 0 },
-        "offensiveLost": { "actions": 0, "good": 0, "bad": 0 },
+        "offensiveLost": { "actions": 1, "good": 0, "bad": 0 },
         "fouled": { "actions": 0, "good": 0, "bad": 0 },
-        "defensiveWon": { "actions": 0, "good": 0, "bad": 0 },
-        "defensiveLost": { "actions": 0, "good": 0, "bad": 0 },
+        "defensiveWon": { "actions": 6, "good": 0, "bad": 0 },
+        "defensiveLost": { "actions": 3, "good": 0, "bad": 0 },
         "fouls": { "actions": 0, "good": 0, "bad": 0 },
-        "interception": { "actions": 0, "good": 0, "bad": 0 },
-        "recovery": { "actions": 0, "good": 0, "bad": 0 }
+        "interception": { "actions": 4, "good": 0, "bad": 0 },
+        "recovery": { "actions": 2, "good": 0, "bad": 0 }
       }
     },
     {

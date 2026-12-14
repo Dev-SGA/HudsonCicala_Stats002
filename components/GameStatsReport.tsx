@@ -356,7 +356,7 @@ function MatchSwitcher({
 
 function buildTopics(match: MatchStats): Topic[] {
   const { passResults, possessions, games, videos } = match;
-  const scope = match.id === "season" ? "season" : "match";
+  const scope = match.id === "season" ? "season" : match.id === "fest" ? "Fest" : "match";
   const topics: Topic[] = [];
   const summary = matchSummary(match);
 
@@ -415,20 +415,26 @@ function buildTopics(match: MatchStats): Topic[] {
 
 export function GameStatsReport({ report }: GameStatsReportProps) {
   const { player, meta, matches } = report;
-  const [tab, setTab] = useState<"match" | "season" | "progress">("match");
+  const [tab, setTab] = useState<"match" | "season" | "fest" | "progress">("match");
   const [seasonMode, setSeasonMode] = useState<SeasonMode>("total");
   const dataMatches = useMemo(() => matches.filter((item) => !item.placeholder), [matches]);
   const season = useMemo(() => {
     const base = seasonMatch(dataMatches);
     return seasonMode === "perGame" ? perGameMatch(base) : { ...base, games: undefined };
   }, [dataMatches, seasonMode]);
+  const festMatches = useMemo(() => dataMatches.filter((item) => item.event === "Fest"), [dataMatches]);
+  const fest = useMemo(() => {
+    if (festMatches.length === 0) return null;
+    const base = { ...seasonMatch(festMatches), id: "fest", label: "Fest", shortLabel: "Fest" };
+    return seasonMode === "perGame" ? perGameMatch(base) : { ...base, games: undefined };
+  }, [festMatches, seasonMode]);
   const initialMatchId = [...matches].reverse().find((match) => match.kind === "session" && !match.placeholder)?.id ?? matches[0]?.id ?? "";
   const [matchId, setMatchId] = useState(initialMatchId);
   const match = matches.find((item) => item.id === matchId) ?? matches[0];
   const [projected, setProjected] = useState(false);
   useEffect(() => setProjected(Boolean(match.minutes && match.minutes < 90)), [match.id, match.minutes]);
   const displayMatch = match.minutes && projected ? projectedMatch(match) : match;
-  const activeStats = tab === "season" ? season : displayMatch;
+  const activeStats = tab === "season" ? season : tab === "fest" && fest ? fest : displayMatch;
   const exportStats: GameStats = useMemo(() => toGameStats(report, activeStats), [report, activeStats]);
   const topics = useMemo(() => buildTopics(activeStats), [activeStats]);
 
@@ -451,7 +457,7 @@ export function GameStatsReport({ report }: GameStatsReportProps) {
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={activeStats.logo} alt="" className="club-logo club-logo--meta" />
               ) : null}
-              {tab === "progress" ? "Progress across matches" : tab === "season" ? "Season totals" : match.label}
+              {tab === "progress" ? "Progress across matches" : tab === "season" ? "Season totals" : tab === "fest" ? `Fest · ${festMatches.length} matches` : match.label}
             </p>
           </div>
         </header>
@@ -468,6 +474,7 @@ export function GameStatsReport({ report }: GameStatsReportProps) {
                   [
                     { id: "match", label: "Match" },
                     { id: "season", label: "Season" },
+                    ...(fest ? [{ id: "fest", label: "Fest" } as const] : []),
                     { id: "progress", label: "Progress" },
                   ] as const
                 ).map((item) => (
@@ -476,7 +483,7 @@ export function GameStatsReport({ report }: GameStatsReportProps) {
                     type="button"
                     role="tab"
                     aria-selected={tab === item.id}
-                    className={`match-nav__pill${tab === item.id ? " is-active" : ""}`}
+                    className={`match-nav__pill${tab === item.id ? " is-active" : ""}${item.id === "fest" ? " match-nav__pill--fest" : ""}`}
                     onClick={() => setTab(item.id)}
                   >
                     {item.label}
@@ -485,6 +492,28 @@ export function GameStatsReport({ report }: GameStatsReportProps) {
               </div>
               {tab === "progress" ? (
                 <ProgressView matches={dataMatches} />
+              ) : tab === "fest" && fest ? (
+                <>
+                  <div className="fest-banner">
+                    <span className="fest-banner__label">Fest · {festMatches.length} matches combined</span>
+                    <span className="fest-banner__logos">
+                      {festMatches.map((item) => (
+                        <span key={item.id} className="fest-banner__team">
+                          {item.logo ? (
+                            // eslint-disable-next-line @next/next/no-img-element
+                            <img src={item.logo} alt="" className="club-logo" />
+                          ) : null}
+                          {item.shortLabel}
+                        </span>
+                      ))}
+                    </span>
+                  </div>
+                  <div className="match-nav match-nav--season">
+                    <SeasonModeToggle mode={seasonMode} onChange={setSeasonMode} />
+                  </div>
+                  <TopicsBoard topics={topics} minutes={undefined} projected={false} onProjectedChange={setProjected} heading="Fest breakdown" />
+                  <SeasonClipPicker matches={festMatches} />
+                </>
               ) : tab === "season" ? (
                 <>
                   <div className="match-nav match-nav--season">

@@ -8,6 +8,10 @@ O visual segue o Stats 001: tema escuro SGA, Source Sans 3 e Good Times.
 
 - **Chicago Fire**, **Columbus Crew** e **St. Louis City SC** — as três partidas na mesma navegação, com setas e botões. **Season** soma as três.
 
+## Fest
+
+A aba **Fest** soma as partidas com `"event": "Fest"` (NY City, San Diego FC e FC Dallas), com a mesma chave **Total / Per game** da Season. NY City entra como provisória (*): a planilha não tem a divisão sob pressão / sem pressão, então todos os passes estão em "not under pressure".
+
 ## O que mudou em relação ao Stats 001
 
 - Card **Stats** nas partidas novas: general passing (accurate, inaccurate e a % de passes certos), duelos ofensivos e defensivos (won, lost, % won) e interceptações com recuperações.
