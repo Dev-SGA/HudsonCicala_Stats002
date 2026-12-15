@@ -688,13 +688,12 @@
       "label": "vs New York City FC (Fest)",
       "shortLabel": "NY City",
       "logo": "/clubs/ny-city.png",
-      "provisional": true,
       "goals": 0,
       "assists": 0,
-      "passesUnderPressure": { "total": 48, "underPressure": 0, "notUnderPressure": 48, "videoLink": "" },
+      "passesUnderPressure": { "total": 48, "underPressure": 41, "notUnderPressure": 7, "videoLink": "" },
       "passResults": {
-        "underPressure": { "progressive": 0, "neutral": 0, "lost": 0, "turnovers": 0 },
-        "notUnderPressure": { "progressive": 18, "neutral": 26, "lost": 4, "turnovers": 1 },
+        "underPressure": { "progressive": 16, "neutral": 22, "lost": 3, "turnovers": 1 },
+        "notUnderPressure": { "progressive": 2, "neutral": 4, "lost": 1, "turnovers": 0 },
         "videoLink": ""
       },
       "possessions": { "total": 49, "lostBalls": 1, "wrongPasses": 4, "lostPlays": 5, "passTurnover": 1, "duelTurnover": 1, "videoLink": "" },

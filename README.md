@@ -10,7 +10,7 @@ O visual segue o Stats 001: tema escuro SGA, Source Sans 3 e Good Times.
 
 ## Fest
 
-A aba **Fest** soma as partidas com `"event": "Fest"` (NY City, San Diego FC e FC Dallas), com a mesma chave **Total / Per game** da Season. NY City entra como provisória (*): a planilha não tem a divisão sob pressão / sem pressão, então todos os passes estão em "not under pressure".
+A aba **Fest** soma as partidas com `"event": "Fest"` (NY City, San Diego FC e FC Dallas), com a mesma chave **Total / Per game** da Season.
 
 ## O que mudou em relação ao Stats 001
 
