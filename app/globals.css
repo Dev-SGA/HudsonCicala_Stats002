@@ -20,6 +20,7 @@
   --tone-pass-neutral: #b4bcc6;
   --tone-pass-lost: #e0a82e;
   --tone-burnt-yellow: #e0a82e;
+  --tone-fest: #9fdcff;
   --tone-burnt-yellow-deep: #a97412;
 
   --bg: var(--sga-navy);
@@ -3638,14 +3639,14 @@ body::before {
 /* ---------- Fest tab ---------- */
 
 .match-nav__pill--fest {
-  border-color: color-mix(in srgb, #e0a82e 45%, transparent);
-  color: #e8b23a;
+  border-color: color-mix(in srgb, var(--tone-fest) 45%, transparent);
+  color: var(--tone-fest);
 }
 
 .match-nav__pill--fest.is-active {
-  background: linear-gradient(135deg, #e0a82e, #c4881a);
-  border-color: #e0a82e;
-  color: #1a1204;
+  background: linear-gradient(135deg, #bfe8ff, #7cc8f2);
+  border-color: var(--tone-fest);
+  color: #062033;
 }
 
 .fest-banner {
@@ -3657,9 +3658,9 @@ body::before {
   margin-bottom: 14px;
   padding: 12px 16px;
   border-radius: 14px;
-  border: 1px solid color-mix(in srgb, #e0a82e 40%, transparent);
+  border: 1px solid color-mix(in srgb, var(--tone-fest) 40%, transparent);
   background:
-    radial-gradient(120% 180% at 0% 0%, color-mix(in srgb, #e0a82e 14%, transparent), transparent 55%),
+    radial-gradient(120% 180% at 0% 0%, color-mix(in srgb, var(--tone-fest) 14%, transparent), transparent 55%),
     color-mix(in srgb, var(--sga-white) 3%, transparent);
 }
 
@@ -3668,7 +3669,7 @@ body::before {
   font-weight: 800;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #e8b23a;
+  color: var(--tone-fest);
 }
 
 .fest-banner__logos {
