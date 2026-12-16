@@ -280,10 +280,10 @@ function MatchSwitcher({
     const el = pillsRef.current;
     const active = el?.querySelector<HTMLElement>(".match-nav__pill.is-active");
     if (!el || !active) return;
-    const start = active.offsetLeft - el.offsetLeft;
-    const end = start + active.offsetWidth;
-    if (start < el.scrollLeft + 24) el.scrollTo({ left: start - 24 });
-    else if (end > el.scrollLeft + el.clientWidth - 24) el.scrollTo({ left: end - el.clientWidth + 24 });
+    const box = el.getBoundingClientRect();
+    const pill = active.getBoundingClientRect();
+    if (pill.left < box.left + 24) el.scrollBy({ left: pill.left - box.left - 24 });
+    else if (pill.right > box.right - 24) el.scrollBy({ left: pill.right - box.right + 24 });
   }, [activeId]);
 
   const scrollBy = (direction: number) => {
@@ -292,23 +292,13 @@ function MatchSwitcher({
     el.scrollBy({ left: direction * el.clientWidth * 0.8, behavior: "smooth" });
   };
 
-  return (
-    <div className="match-nav">
-      <div className="match-nav__session" role="group" aria-label="Matches">
-        <button
-          type="button"
-          className="match-nav__arrow"
-          onClick={() => scrollBy(-1)}
-          disabled={!canScrollBack}
-          aria-label="Scroll matches back"
-        >
-          <span aria-hidden="true">‹</span>
-        </button>
-        <div
-          className={`match-nav__pills${canScrollBack ? " can-back" : ""}${canScrollForward ? " can-forward" : ""}`}
-          ref={pillsRef}
-        >
-          {matches.map((match) =>
+  const groups = matches.reduce<{ event?: string; items: MatchStats[] }[]>((acc, match) => {
+    const last = acc[acc.length - 1];
+    if (last && match.event && last.event === match.event) last.items.push(match);
+    else acc.push({ event: match.event, items: [match] });
+    return acc;
+  }, []);
+  const renderPill = (match: MatchStats) =>
             match.placeholder ? (
               <span
                 key={match.id}
@@ -336,6 +326,32 @@ function MatchSwitcher({
                 {match.shortLabel}
                 {match.provisional ? <span className="match-nav__pill-star" title="Incomplete data">*</span> : null}
               </button>
+            );
+
+  return (
+    <div className="match-nav">
+      <div className="match-nav__session" role="group" aria-label="Matches">
+        <button
+          type="button"
+          className="match-nav__arrow"
+          onClick={() => scrollBy(-1)}
+          disabled={!canScrollBack}
+          aria-label="Scroll matches back"
+        >
+          <span aria-hidden="true">‹</span>
+        </button>
+        <div
+          className={`match-nav__pills${canScrollBack ? " can-back" : ""}${canScrollForward ? " can-forward" : ""}`}
+          ref={pillsRef}
+        >
+          {groups.map((group) =>
+            group.event ? (
+              <span key={group.items[0].id} className="match-nav__event" role="group" aria-label={`${group.event} matches`}>
+                <span className="match-nav__event-tag">{group.event}</span>
+                {group.items.map(renderPill)}
+              </span>
+            ) : (
+              group.items.map(renderPill)
             ),
           )}
         </div>
